@@ -1,4 +1,4 @@
-use laravel::auth::{Authenticate, RedirectIfAuthenticated,};
+use laravel::auth::{Authenticate, RedirectIfAuthenticated};
 use laravel::http::middleware::Throttle;
 use laravel::prelude::*;
 
@@ -7,6 +7,7 @@ use crate::http::handlers::{auth, dashboard, settings, welcome};
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
 
+    // === Guest only ===
     route.middleware(RedirectIfAuthenticated).group(|route| {
         route.get("/login", auth::show_login);
         route
@@ -26,6 +27,7 @@ pub fn routes(route: &mut Router) {
 
     route.post("/logout", auth::logout).middleware(Authenticate);
 
+    // === Authenticated — verification belum tentu selesai ===
     route.middleware(Authenticate).group(|route| {
         route.get("/verify-email", auth::show_verification_notice);
         route
@@ -35,13 +37,10 @@ pub fn routes(route: &mut Router) {
             .get("/verify-email/{id}/{hash}", auth::verify_email)
             .middleware(Throttle::per_minute(6).bucket("verification-verify"));
 
+        // Settings — tidak butuh email verified (sesuai MIGRATION.md)
         route.get("/settings/profile", settings::profile);
         route.patch("/settings/profile", settings::update_profile);
-    });
-
-    // Grup Rute yang Dilindungi (Hanya butuh login, TIDAK butuh verifikasi email)
-    route.middleware(Authenticate).group(|route| {
-        route.get("/dashboard", dashboard::show);
+        route.delete("/settings/profile", settings::destroy);
 
         route.redirect("/settings", "/settings/profile");
         route.get("/settings/security", settings::security);
@@ -49,10 +48,10 @@ pub fn routes(route: &mut Router) {
             .put("/settings/password", settings::update_password)
             .middleware(Throttle::per_minute(6).bucket("user-password-update"));
         route.get("/settings/appearance", settings::appearance);
-        route.delete("/settings/profile", settings::destroy);
-        
-        // (Nanti rute /books kamu bisa ditaruh di grup ini juga)
     });
+
+    // === Dashboard — butuh auth + verified (dicek di handler) ===
+    route.get("/dashboard", dashboard::show).middleware(Authenticate);
 
     route.fallback(async || laravel::abort(404));
 }

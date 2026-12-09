@@ -67,8 +67,10 @@ pub async fn destroy(
     Authenticated(user): Authenticated<User>,
     Valid(_form): Valid<DeleteAccount>,
 ) -> laravel::Result<Redirect> {
-    auth.logout().await?;
+    // Hapus user dulu. Jika gagal (misal karena constraint), user tetap login.
     user.delete().await?;
+    // Jika berhasil dihapus, baru bersihkan sesi.
+    auth.logout().await?;
 
     Ok(Redirect::to("/"))
 }
