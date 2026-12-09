@@ -4,20 +4,20 @@ Paket ini adalah hasil porting **Laravel React Starter Kit** (React 19, TypeScri
 
 ## Yang sudah dimigrasi
 
-| Fitur | Status | Catatan |
-| --- | --- | --- |
-| Login, logout, remember me | Selesai | `POST /login`, `POST /logout` |
-| Registrasi + kirim link verifikasi | Selesai | `POST /register` |
-| Lupa password + reset password | Selesai | Token disimpan di cache, email bawaan `ResetPasswordEmail` |
-| Verifikasi email + kirim ulang | Selesai | `GET/POST /verify-email`, `GET /verify-email/{id}/{hash}` |
-| Dashboard | Selesai | `/dashboard`, wajib login dan email terverifikasi |
-| Settings profil (nama, email) | Selesai | `GET/PATCH/DELETE /settings/profile` |
-| Settings keamanan (ganti password) | Selesai | `PUT /settings/password` |
-| Settings appearance (light/dark/system) | Selesai | `GET /settings/appearance` |
-| Hapus akun + konfirmasi password | Selesai | `DELETE /settings/profile` |
-| Layout, sidebar, breadcrumbs, toast | Selesai | shadcn/ui + Sonner |
-| Halaman error Inertia | Selesai | `resources/js/pages/Error.tsx` |
-| Tests alur auth | Selesai | `tests/auth.rs` (8 test) |
+| Fitur                                   | Status  | Catatan                                                    |
+| --------------------------------------- | ------- | ---------------------------------------------------------- |
+| Login, logout, remember me              | Selesai | `POST /login`, `POST /logout`                              |
+| Registrasi + kirim link verifikasi      | Selesai | `POST /register`                                           |
+| Lupa password + reset password          | Selesai | Token disimpan di cache, email bawaan `ResetPasswordEmail` |
+| Verifikasi email + kirim ulang          | Selesai | `GET/POST /verify-email`, `GET /verify-email/{id}/{hash}`  |
+| Dashboard                               | Selesai | `/dashboard`, wajib login dan email terverifikasi          |
+| Settings profil (nama, email)           | Selesai | `GET/PATCH/DELETE /settings/profile`                       |
+| Settings keamanan (ganti password)      | Selesai | `PUT /settings/password`                                   |
+| Settings appearance (light/dark/system) | Selesai | `GET /settings/appearance`                                 |
+| Hapus akun + konfirmasi password        | Selesai | `DELETE /settings/profile`                                 |
+| Layout, sidebar, breadcrumbs, toast     | Selesai | shadcn/ui + Sonner                                         |
+| Halaman error Inertia                   | Selesai | `resources/js/pages/Error.tsx`                             |
+| Tests alur auth                         | Selesai | `tests/auth.rs` (8 test)                                   |
 
 ## Yang belum dimigrasi
 

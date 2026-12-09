@@ -53,7 +53,7 @@ Locate the bundled documentation directory for the **newly installed** `laravel-
 node .agents/skills/writing-laravel-rust-apps/scripts/docs-path.mjs
 ```
 
-Read `<docs>/upgrade.md` in full. Always read it *after* bumping `Cargo.toml` and updating `Cargo.lock` so you are reading the new release's upgrade instructions, not the old version's.
+Read `<docs>/upgrade.md` in full. Always read it _after_ bumping `Cargo.toml` and updating `Cargo.lock` so you are reading the new release's upgrade instructions, not the old version's.
 
 ## 4. Apply Applicable Changes in Order
 
@@ -82,6 +82,7 @@ Fix any remaining compilation errors, Clippy warnings, or failing tests caused b
 ## 6. Summarize the Upgrade
 
 Report clearly to the user:
+
 - The version upgraded from and to (`vX.Y.Z` → `vA.B.C`).
 - Each upgrade item that applied to this application and which files were updated.
 - Any behavioral/default changes worth reviewing in `.env` or production config.

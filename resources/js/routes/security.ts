@@ -1,1 +1,1 @@
-export const edit = () => '/settings/security';
+export const edit = () => "/settings/security";

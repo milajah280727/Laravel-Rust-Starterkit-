@@ -1,5 +1,5 @@
-import type { FormRoute } from '@/routes';
+import type { FormRoute } from "@/routes";
 
 export const store = {
-    form: (): FormRoute => ({ action: '/login', method: 'post' }),
+  form: (): FormRoute => ({ action: "/login", method: "post" }),
 };

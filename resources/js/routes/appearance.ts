@@ -1,1 +1,1 @@
-export const edit = () => '/settings/appearance';
+export const edit = () => "/settings/appearance";
